@@ -72,6 +72,70 @@ For hardware implementation, Android sends control commands to Raspberry Pi thro
 13. Repeat the process for other appliances.
 14. Stop.
 
+#PROGRAM
+
+package com.example.smarthomecontrol;
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.widget.*;
+
+public class MainActivity extends Activity {
+
+    Button btnLight, btnFan, btnMotor;
+
+    TextView tvLight, tvFan, tvMotor;
+
+    boolean light = false;
+    boolean fan = false;
+    boolean motor = false;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        btnLight = findViewById(R.id.btnLight);
+        btnFan = findViewById(R.id.btnFan);
+        btnMotor = findViewById(R.id.btnMotor);
+
+        tvLight = findViewById(R.id.tvLight);
+        tvFan = findViewById(R.id.tvFan);
+        tvMotor = findViewById(R.id.tvMotor);
+
+        btnLight.setOnClickListener(v -> {
+            light = !light;
+
+            tvLight.setText("Light Status: " +
+                    (light ? "ON" : "OFF"));
+
+            btnLight.setText(light ?
+                    "LIGHT OFF" : "LIGHT ON");
+        });
+
+        btnFan.setOnClickListener(v -> {
+            fan = !fan;
+
+            tvFan.setText("Fan Status: " +
+                    (fan ? "ON" : "OFF"));
+
+            btnFan.setText(fan ?
+                    "FAN OFF" : "FAN ON");
+        });
+
+        btnMotor.setOnClickListener(v -> {
+            motor = !motor;
+
+            tvMotor.setText("Motor Status: " +
+                    (motor ? "ON" : "OFF"));
+
+            btnMotor.setText(motor ?
+                    "MOTOR OFF" : "MOTOR ON");
+        });
+    }
+}
+
+
 ## 6. EXPECTED OUTPUT
 
 **SMART HOME APPLIANCE MONITORING AND CONTROL SYSTEM**
